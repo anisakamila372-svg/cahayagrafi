@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Layanan | CahayaGrafi</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ROOT & RESET --- */
+        :root {
+            --primary-red: #8b0000;
+            --dark-red: #4a0000;
+            --light-cream: #fffdf5;
+            --glass: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-red), var(--primary-red));
+            color: var(--light-cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 80px 20px;
+        }
+
+        /* --- ANIMASI REVEAL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        /* --- SERVICES GRID --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .service-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-card:hover {
+            background: var(--light-cream);
+            color: var(--primary-red);
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .service-card i {
+            font-size: 45px;
+            margin-bottom: 20px;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover i {
+            transform: rotateY(360deg);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* --- PORTFOLIO --- */
+        .portfolio-section {
+            margin-top: 100px;
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(139, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-item:hover .overlay { opacity: 1; }
+
+        /* --- LOCATION --- */
+        .location-section {
+            margin: 100px 0;
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        .map-container {
+            border-radius: 30px;
+            overflow: hidden;
+            border: 8px solid rgba(255,255,255,0.1);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--light-cream);
+            border: 1px solid var(--light-cream);
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: 0.3s;
+            margin-top: 40px;
+        }
+
+        .back-link:hover {
+            background: var(--light-cream);
+            color: var(--primary-red);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PILIH LAYANAN</h1>
+        <p class="subtitle">Tentukan kebutuhan visualmu bersama CahayaGrafi</p>
+    </header>
+
+    <div class="services-grid">
+        <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20ingin%20booking%20Foto%20Wisuda" class="service-card reveal">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Foto Wisuda</h3>
+            <p>Abadikan momen kelulusan dengan konsep studio atau outdoor yang berkesan.</p>
+        </a>
+
+        <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20ingin%20booking%20Wedding%20Package" class="service-card reveal">
+            <i class="fas fa-heart"></i>
+            <h3>Pernikahan</h3>
+            <p>Dokumentasi lengkap hari bahagia Anda dari prosesi hingga resepsi.</p>
+        </a>
+
+        <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20ingin%20order%20Video%20Cinematic" class="service-card reveal">
+            <i class="fas fa-video"></i>
+            <h3>Video Cinematic</h3>
+            <p>Liputan video berkualitas tinggi untuk event, iklan, atau profil perusahaan.</p>
+        </a>
+
+        <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20ingin%20order%20Foto%20Produk" class="service-card reveal">
+            <i class="fas fa-box-open"></i>
+            <h3>Foto Produk</h3>
+            <p>Foto katalog profesional untuk meningkatkan nilai jual produk Anda.</p>
+        </a>
+
+        <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20ingin%20order%20Desain%20Grafis" class="service-card reveal">
+            <i class="fas fa-palette"></i>
+            <h3>Desain Grafis</h3>
+            <p>Pembuatan logo, desain media sosial, hingga identitas brand lengkap.</p>
+        </a>
+
+        <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20butuh%20jasa%20Editing" class="service-card reveal">
+            <i class="fas fa-magic"></i>
+            <h3>Professional Editing</h3>
+            <p>Punya footage tapi bingung editnya? Kami bantu proses editing hingga cinematic.</p>
+        </a>
+    </div>
+
+    <section class="portfolio-section reveal">
+        <h2 class="section-title">Karya Terbaru Kami</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="fotografi.jpg" alt="Portfolio 1">
+                <div class="overlay"><span>Photography</span></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="desain-grafis.jpg" alt="Portfolio 2">
+                <div class="overlay"><span>Graphic Design</span></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="produk.jpg" alt="Portfolio 3">
+                <div class="overlay"><span>Commercial</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section reveal">
+        <h2 class="section-title">Lokasi Studio Kami</h2>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.2!2d109.8!3d-7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMDAnMDAuMCJTIDEwOcKwNDgnMDAuMCJF!5e0!3m2!1sid!2sid!4v1600000000000!5m2!1sid!2sid" 
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>

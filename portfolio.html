@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | CahayaGrafi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #8b0000;
+            --dark-red: #5d0000;
+            --light-cream: #fffdf5;
+            --text-dark: #222;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+
+        body { 
+            background-color: var(--light-cream); 
+            color: var(--text-dark); 
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMASI MASUK --- */
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+            box-shadow: 0 15px 40px rgba(93, 0, 0, 0.2);
+            animation: revealUp 0.8s ease-out;
+        }
+
+        header h1 { 
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        /* --- CONTAINER & FILTER --- */
+        .container { 
+            width: 90%; 
+            max-width: 1200px; 
+            margin: -40px auto 80px auto; 
+        }
+
+        .filter-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            animation: revealUp 1s ease-out;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            border: 2px solid var(--primary-red);
+            background: white;
+            color: var(--primary-red);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-red);
+            color: white;
+            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* --- GALLERY GRID --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            height: 400px;
+            background: #ddd;
+            transition: var(--transition);
+            animation: scaleIn 0.6s backwards;
+        }
+
+        .gallery-item.hide { display: none; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .item-info {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(93, 0, 0, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.2);
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover .item-info { opacity: 1; transform: translateY(0); }
+
+        /* --- BUTTONS --- */
+        .action-area {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-red);
+            transform: scale(1.05);
+        }
+
+        .btn-back {
+            display: block;
+            margin-top: 20px;
+            color: var(--primary-red);
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Our Masterpieces</h1>
+        <p>Kumpulan karya terbaik dari CahayaGrafi untuk Anda.</p>
+    </header>
+
+    <div class="container">
+        <div class="filter-nav">
+            <button class="filter-btn active" data-filter="all">All Work</button>
+            <button class="filter-btn" data-filter="photography">Photography</button>
+            <button class="filter-btn" data-filter="videography">Videography</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item" data-category="photography" style="animation-delay: 0.1s;">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop" alt="Wedding">
+                <div class="item-info">
+                    <h3>Wedding Story</h3>
+                    <p>Photography</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="design" style="animation-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=800&auto=format&fit=crop" alt="Design">
+                <div class="item-info">
+                    <h3>Brand Identity</h3>
+                    <p>Graphic Design</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="videography" style="animation-delay: 0.3s;">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800&auto=format&fit=crop" alt="Event">
+                <div class="item-info">
+                    <h3>After Movie Event</h3>
+                    <p>Videography</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <a href="https://wa.me/6285742357734" class="btn-primary">Mulai Project Kamu <i class="fas fa-arrow-right"></i></a>
+            <a href="index.html" class="btn-back">← Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.gallery-item');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                items.forEach(item => {
+                    item.style.animation = 'none';
+                    item.offsetHeight; 
+                    item.style.animation = 'scaleIn 0.5s forwards';
+
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.classList.remove('hide');
+                    } else {
+                        item.classList.add('hide');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
