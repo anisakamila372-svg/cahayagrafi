@@ -15,12 +15,7 @@
             --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
         }
 
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-            font-family: 'Poppins', sans-serif; 
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
 
         body { 
             background-color: var(--light-cream); 
@@ -29,26 +24,19 @@
             overflow-x: hidden;
         }
 
-        /* --- ANIMASI MASUK --- */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes shine {
-            100% { left: 125%; }
-        }
-
         @keyframes float {
-            0% { transform: translateY(0px); }
+            0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
         }
 
-        /* --- HEADER --- */
         header {
             background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
-            padding: 100px 20px;
+            padding: 100px 10px 140px 10px;
             text-align: center;
             color: white;
             border-bottom-left-radius: 60px;
@@ -65,60 +53,31 @@
             margin-bottom: 15px;
         }
 
-        header p { 
-            font-weight: 300; 
-            max-width: 600px;
-            margin: 0 auto;
-            opacity: 0.9;
-        }
-
         .container { 
             width: 90%; 
             max-width: 1200px; 
-            margin: -50px auto 80px auto; 
+            margin: -80px auto 80px auto; 
         }
 
-        /* --- GRID LAYANAN --- */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
         }
 
-        /* --- KARTU LAYANAN DENGAN EFEK CAHAYA --- */
         .service-card {
             background: white;
-            border-radius: 30px;
+            border-radius: 40px;
             padding: 50px 35px;
             text-align: center;
             box-shadow: 0 20px 50px rgba(0,0,0,0.05);
             transition: var(--transition);
             position: relative;
-            overflow: hidden; /* Penting untuk efek kilatan cahaya */
+            overflow: hidden;
             border: 1px solid rgba(139, 0, 0, 0.05);
             animation: fadeInUp 1s ease-out backwards;
-        }
-
-        /* Efek Kilatan Cahaya (Shine Effect) */
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(
-                to right,
-                transparent,
-                rgba(255, 255, 255, 0.6),
-                transparent
-            );
-            transform: skewX(-25deg);
-            transition: 0.7s;
-        }
-
-        .service-card:hover::before {
-            animation: shine 0.8s forwards;
+            display: flex;
+            flex-direction: column;
         }
 
         .service-card:hover {
@@ -127,139 +86,142 @@
             border-color: var(--primary-red);
         }
 
-        /* --- ICON --- */
         .icon-wrapper {
-            width: 90px;
-            height: 90px;
+            width: 80px; height: 80px;
             background: var(--light-cream);
-            border-radius: 24px; /* Squircle style */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 30px auto;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 25px auto;
             color: var(--primary-red);
-            font-size: 35px;
+            font-size: 30px;
             transition: var(--transition);
-            position: relative;
-            z-index: 2;
+            animation: float 4s ease-in-out infinite;
         }
 
         .service-card:hover .icon-wrapper {
             background: var(--primary-red);
             color: white;
             transform: scale(1.1) rotate(-5deg);
-            box-shadow: 0 15px 30px rgba(139, 0, 0, 0.2);
         }
 
-        .service-card h2 {
-            font-size: 26px;
-            color: var(--primary-red);
-            margin-bottom: 20px;
-            font-weight: 800;
+        .price-tag {
+            margin: 20px 0;
+            padding: 10px;
+            border-bottom: 1px dashed #ddd;
+            border-top: 1px dashed #ddd;
         }
 
-        .service-card p {
-            font-size: 15px;
-            color: #666;
-            margin-bottom: 30px;
-            height: 70px; /* Menjaga tinggi tetap konsisten */
+        .price-tag span { font-size: 14px; color: #888; display: block; }
+        .price-tag strong { 
+            font-size: 28px; 
+            color: var(--primary-red); 
+            font-weight: 900; 
         }
 
-        /* --- DETAIL LIST --- */
         .service-list {
             list-style: none;
             text-align: left;
-            margin-bottom: 35px;
-            padding-left: 10px;
+            margin: 25px 0 35px 0;
+            flex-grow: 1;
         }
 
         .service-list li {
             font-size: 14px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
-            color: #444;
-            transition: 0.3s;
-        }
-
-        .service-card:hover .service-list li {
-            transform: translateX(5px);
+            color: #555;
         }
 
         .service-list li i {
             color: var(--primary-red);
-            margin-right: 15px;
-            font-size: 14px;
+            margin-right: 12px;
+            font-size: 12px;
         }
 
-        /* --- BUTTON BOOKING --- */
+        /* --- STYLING TOMBOL --- */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-project {
+            display: block;
+            padding: 16px 20px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.2);
+        }
+
+        .btn-project:hover {
+            background: var(--dark-red);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(139, 0, 0, 0.3);
+        }
+
         .btn-book {
             display: block;
-            padding: 15px 20px;
-            background: white;
+            padding: 14px 20px;
+            background: transparent;
             color: var(--primary-red);
             border: 2px solid var(--primary-red);
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 13px;
+            font-size: 12px;
             transition: var(--transition);
         }
 
-        .service-card:hover .btn-book {
-            background: var(--primary-red);
-            color: white;
-            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.2);
-        }
-
-        /* --- BACK BUTTON --- */
-        .bottom-action {
-            text-align: center;
-            margin-top: 60px;
-            animation: fadeInUp 1.2s ease-out;
+        .btn-book:hover {
+            background: rgba(139, 0, 0, 0.05);
         }
 
         .btn-back {
             text-decoration: none;
             color: var(--primary-red);
             font-weight: 600;
-            transition: 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-back:hover {
-            opacity: 0.7;
-            transform: translateX(-5px);
+            margin-top: 50px;
+            display: inline-block;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Layanan Kami</h1>
-        <p>Sentuhan cahaya profesional untuk setiap kebutuhan visual Anda.</p>
+        <h1>Daftar Layanan</h1>
+        <p>Investasi terbaik untuk memori dan visual Anda.</p>
     </header>
 
     <div class="container">
-        
         <div class="services-grid">
+            
             <div class="service-card" style="animation-delay: 0.2s;">
                 <div class="icon-wrapper">
                     <i class="fas fa-camera-retro"></i>
                 </div>
                 <h2>Fotografi</h2>
-                <p>Menangkap emosi dan momen penting dengan kualitas gambar terbaik.</p>
+                <div class="price-tag">
+                    <span>Mulai dari</span>
+                    <strong>Rp 1.500k</strong>
+                </div>
                 <ul class="service-list">
-                    <li><i class="fas fa-star"></i> Wedding & Pre-wedding</li>
-                    <li><i class="fas fa-star"></i> Dokumentasi Event</li>
-                    <li><i class="fas fa-star"></i> Produk & Komersial</li>
-                    <li><i class="fas fa-star"></i> Personal Portrait</li>
+                    <li><i class="fas fa-check"></i> 1 Photographer Profesional</li>
+                    <li><i class="fas fa-check"></i> Unlimited Shoots</li>
+                    <li><i class="fas fa-check"></i> 50 Edited Photos</li>
+                    <li><i class="fas fa-check"></i> Flashdisk / Google Drive</li>
                 </ul>
-                <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20tertarik%20dengan%20Layanan%20Fotografi" class="btn-book">Pesan Sekarang</a>
+                <div class="button-group">
+                    <a href="contact.html?service=Fotografi" class="btn-project">Mulai Project <i class="fas fa-rocket"></i></a>
+                    <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20tanya%20paket%20Fotografi" class="btn-book">Konsultasi Gratis</a>
+                </div>
             </div>
 
             <div class="service-card" style="animation-delay: 0.4s;">
@@ -267,14 +229,20 @@
                     <i class="fas fa-film"></i>
                 </div>
                 <h2>Videografi</h2>
-                <p>Menyampaikan cerita Anda melalui visual bergerak yang sinematik.</p>
+                <div class="price-tag">
+                    <span>Mulai dari</span>
+                    <strong>Rp 2.500k</strong>
+                </div>
                 <ul class="service-list">
-                    <li><i class="fas fa-play-circle"></i> Cinematic Wedding Video</li>
-                    <li><i class="fas fa-play-circle"></i> After Movie Event</li>
-                    <li><i class="fas fa-play-circle"></i> Video Profile Bisnis</li>
-                    <li><i class="fas fa-play-circle"></i> Konten TikTok/Reels</li>
+                    <li><i class="fas fa-check"></i> Cinematic Highlight (3-5 Menit)</li>
+                    <li><i class="fas fa-check"></i> 1 Videographer + Drone</li>
+                    <li><i class="fas fa-check"></i> Full HD Resolution</li>
+                    <li><i class="fas fa-check"></i> 1 Minute Social Media Teaser</li>
                 </ul>
-                <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20tertarik%20dengan%20Layanan%20Videografi" class="btn-book">Pesan Sekarang</a>
+                <div class="button-group">
+                    <a href="contact.html?service=Videografi" class="btn-project">Mulai Project <i class="fas fa-rocket"></i></a>
+                    <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20tanya%20paket%20Videografi" class="btn-book">Konsultasi Gratis</a>
+                </div>
             </div>
 
             <div class="service-card" style="animation-delay: 0.6s;">
@@ -282,21 +250,27 @@
                     <i class="fas fa-palette"></i>
                 </div>
                 <h2>Desain Grafis</h2>
-                <p>Membangun identitas visual yang kuat dan berkarakter untuk brand Anda.</p>
+                <div class="price-tag">
+                    <span>Mulai dari</span>
+                    <strong>Rp 500k</strong>
+                </div>
                 <ul class="service-list">
-                    <li><i class="fas fa-pen-nib"></i> Logo & Identitas Brand</li>
-                    <li><i class="fas fa-pen-nib"></i> Desain Kemasan</li>
-                    <li><i class="fas fa-pen-nib"></i> Social Media Content</li>
-                    <li><i class="fas fa-pen-nib"></i> Layout Brosur & Katalog</li>
+                    <li><i class="fas fa-check"></i> 3 Opsi Konsep Desain</li>
+                    <li><i class="fas fa-check"></i> Revisi Sampai Puas</li>
+                    <li><i class="fas fa-check"></i> Master File (AI, EPS, PDF)</li>
+                    <li><i class="fas fa-check"></i> Brand Guidelines Simple</li>
                 </ul>
-                <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20tertarik%20dengan%20Layanan%20Desain" class="btn-book">Pesan Sekarang</a>
+                <div class="button-group">
+                    <a href="contact.html?service=Desain%20Grafis" class="btn-project">Mulai Project <i class="fas fa-rocket"></i></a>
+                    <a href="https://wa.me/6285742357734?text=Halo%20CahayaGrafi,%20saya%20tanya%20paket%20Desain" class="btn-book">Konsultasi Gratis</a>
+                </div>
             </div>
+
         </div>
 
-        <div class="bottom-action">
+        <div style="text-align: center;">
             <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
         </div>
-
     </div>
 
 </body>
